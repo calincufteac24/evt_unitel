@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= website_app_title %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta http-equiv="content-language" content="<%= I18n.locale || Stejar::Config.instance.default_locale %>" />
+  <meta name="view-transition" content="same-origin" />
+  <meta name="copyright" content="<%= Time.now.year %> - <%= website_app_title %>">
+  <meta name="author" content="<%= website_app_title %>">
+
+  <%= render "layouts/stejar/head/bugsnag_performance_script" %>
+
+  <% if @page && @page.respond_to?(:published) %>
+    <meta property="robots" content="index, follow"/>
+  <% end %>
+
+  <%= render 'layouts/shared_partials/favicon' %>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= render Stejar::Website::MetaTags.new(@page) %>
+
+  <%= yield :head %>
+
+  <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+  <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  <%= stylesheet_link_tag "website", "data-turbo-track": "reload" %>
+
+  <% if Rails.env.production? && !hide_in_cms_preview_mode? %>
+    <%= javascript_include_tag "chatbot", "data-turbo-track": "reload", type: "module" %>
+    <%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css", "data-turbo-track": "reload" %>
+
+    <style type="text/css">
+      :root {
+        --chat--color-primary: var(--color-primary);
+        --chat--color-primary-shade-50: var(--color-primary);
+        --chat--color-primary-shade-100: var(--color-primary);
+        --chat--color-secondary: var(--color-primary);
+        --chat--color-secondary-shade-50: var(--color-primary);
+        --chat--color-white: #ffffff;
+        --chat--color-light: #f2f4f8;
+        --chat--color-light-shade-50: #e6e9f1;
+        --chat--color-light-shade-100: #c2c5cc;
+        --chat--color-medium: #d2d4d9;
+        --chat--color-dark: var(--color-primary);
+        --chat--color-disabled: #777980;
+        --chat--color-typing: var(--color-base-content);
+      }
+    </style>
+  <% end %>
+</head>
+
+<body>
+  <%= flash_messages %>
+  <div class="sticky top-0 z-50">
+    <%= render Navbar::NavbarComponent.new(css: { backg_class: 'bg-primary', link_class: 'text-base-100 hover:text-base-100/50' }) unless hide_in_cms_preview_mode? %>
+  </div>
+
+  <main>
+    <% if @page && !@page.homepage? %>
+      <div class="container max-w-full px-0 bg-base-300/25">
+        <div class="container p-2 lg:py-3">
+          <%= render Breadcrumb::BreadcrumbComponent.new(page: @page) %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if @page && @page.homepage? %>
+      <div class="container p-0 m-0 max-w-full">
+        <%= yield %>
+      </div>
+    <% else %>
+      <div class="container p-2 lg:py-3">
+        <%= yield %>
+      </div>
+    <% end %>
+  </main>
+
+  <% unless hide_in_cms_preview_mode? %>
+    <%= render("layouts/shared_partials/chatbot") if Rails.env.production? %>
+    <%= tag :img, src: "/p/#{@page.id}/ivc", alt: '', width: '0', height: '0' if @page %>
+    <%= render Buttons::EditPageWithStejarButtonComponent.new(page: @page) %>
+  <% end %>
+
+  <% if Rails.env.production? && !hide_in_cms_preview_mode? %>
+    <%= render partial: 'layouts/stejar/components/google_analytics' %>
+    <%= render partial: 'stejar/website/extensions/google_analytics' %>
+  <% end %>
+</body>
+</html>

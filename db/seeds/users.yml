@@ -1,0 +1,20 @@
+---
+- email: publisher@eventya.net
+  phone_number:
+  status: active
+  activated_at: !ruby/object:ActiveSupport::TimeWithZone
+    utc: 2025-10-01 09:25:13.933689000 Z
+    zone: &1 !ruby/object:ActiveSupport::TimeZone
+      name: Etc/UTC
+    time: 2025-10-01 09:25:13.933689000 Z
+  username:
+  first_name: Website
+  newsletter_subscribed: false
+  job_title: Owner
+  interests: []
+  invited_by:
+  verification_token_generated_at:
+  last_name: Admin
+  role: admin
+  password: '#@!Password123'
+  password_confirmation: '#@!Password123'

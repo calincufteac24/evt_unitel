@@ -1,0 +1,13 @@
+<% unless @keys_and_links.blank? %>
+  <div class="hidden md:flex">
+    <ul class="flex gap-5 text-base-100/75 text-xl">
+      <% @keys_and_links.keys.each do |key| %>
+        <%= link_to @keys_and_links[key],
+                    class: "transition-transform transform hover:scale-125 hover:text-base-100/50",
+                    target: "_blank" do %>
+          <i class="icon-<%= key %>"></i>
+        <% end %>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

@@ -1,0 +1,35 @@
+<div class="max-w-md mx-auto shadow-md rounded-lg p-8 border my-24 bg-white">
+  <div class="text-center mb-8">
+    <div class="flex justify-center mb-4">
+      <%= render partial: 'user_avatar' %>
+    </div>
+    <h3 class="text-xl font-medium text-gray-900"><%= current_user.name %></h3>
+  </div>
+
+  <!-- Account Sections -->
+  <div>
+    <h4 class="text-lg font-semibold text-gray-800 mb-2 px-4"><%= t('account.user_profile.show.my_account') %></h4>
+    <div class="rounded-lg overflow-hidden">
+      <%= link_to edit_account_user_profile_path(context: params[:context]), class: "flex justify-between items-center p-4 hover:bg-gray-100 transition border-b" do %>
+        <span class="text-gray-800"><%= t('account.user_profile.show.modify_personal_data') %></span>
+        <i class="icon-chevron-right text-gray-600"></i>
+      <% end %>
+      <%= link_to password_account_user_profile_path(context: params[:context]), class: "flex justify-between items-center p-4 hover:bg-gray-100 transition border-b" do %>
+        <span class="text-gray-800"><%= t('account.user_profile.show.change_password') %></span>
+        <i class="icon-chevron-right text-gray-600"></i>
+      <% end %>
+
+      <%= render partial: 'delete_account_dialog' %>
+    </div>
+  </div>
+
+  <!-- Logout Button -->
+  <div class="text-center">
+    <%= button_to stejar.auth_session_path,
+                  method: :delete,
+                  data: { turbo: false },
+                  class: "du-btn du-btn-primary" do %>
+      <%= t('account.user_profile.show.log_out') %>
+    <% end %>
+  </div>
+</div>

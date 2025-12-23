@@ -1,0 +1,79 @@
+name: Tests
+
+env:
+  RAILS_ENV: test
+  RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
+
+on: [pull_request]
+
+jobs:
+  tests:
+    name: Tests
+
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:13
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v2
+        with:
+          fetch-depth: 0
+
+      # - name: Install Poppler
+      #   run: |
+      #     sudo apt-get update
+      #     sudo apt-get install -y libpoppler-glib-dev
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.3.6
+          bundler-cache: true
+
+      - name: Install PostgreSQL client
+        run: sudo apt-get install -y libpq-dev
+
+      - name: Setup test database.yml
+        run: |
+          cat > config/database.yml <<EOL
+          test:
+            adapter: postgresql
+            encoding: unicode
+            database: evt_boilerplate_test
+            pool: 5
+            host: 127.0.0.1
+            username: postgres
+            password: postgres
+          EOL
+
+      - name: Create database
+        run: |
+          bin/rails db:create db:migrate
+
+      - name: Clear Tailwind Cache
+        run: rm -rf .tailwind-cache
+
+      - name: Install JS & CSS assets
+        run: |
+          yarn cache clean
+          yarn install
+          yarn build
+          yarn build:css
+
+      - name: Run tests (Minitest)
+        run: bundle exec rails test
+
+      - name: Security audit (Brakeman)
+        run: bundle exec brakeman -q -w2 || true

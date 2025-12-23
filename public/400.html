@@ -1,0 +1,121 @@
+<!doctype html>
+
+<html lang="en">
+
+  <head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <title>Cerere invalidă</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width">
+    <meta name="robots" content="noindex, nofollow">
+
+    <style>
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      * {
+        margin: 0;
+      }
+
+      body {
+        background: #dae2ec;
+        color: #333333;
+        display: grid;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        font-size: clamp(0.8rem, 2.3vw, 2rem);
+        font-style: normal;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        line-height: 1.4;
+        min-height: 100vh;
+        place-items: center;
+      }
+
+      main {
+        display: grid;
+        gap: 1em;
+        padding: 2em;
+        place-items: center;
+        text-align: center;
+      }
+
+      main header svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto;
+      }
+
+      main article {
+        width: min(100%, 23em);
+      }
+
+      main article p {
+        font-size: 75%;
+      }
+
+      .blue_text {
+        color: #3670c8;
+        font-size: clamp(1rem, 2.5vw, 2rem);
+        font-weight: 300;
+      }
+
+      .mt-5 {
+        margin-top: 1rem;
+      }
+
+      .button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem 2rem;
+        margin-top: 1em;
+        background-color: white;
+        color: #333333;
+        font-size: clamp(0.8rem, 1.3vw, 1.1rem);
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 1.2rem;
+      }
+
+      .left-arrow {
+        padding-right: 1rem;
+        color: #3670c8;
+      }
+
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <div id="lottie-400"></div>
+      </header>
+      <article>
+        <p class="blue_text">- Eroare 400 -</p>
+        <p class="blue_text"><strong>Cererea nu a putut fi procesată.</strong><p>
+        <div class="mt-5">
+          <p class="pt-5">Te rugăm să încerci din nou.</p> 
+        </div>
+      </article>
+
+      <div class="mt-5">
+        <a href="/" class="button"><span class="left-arrow">&#8592;</span> Hai înapoi Acasă</a>
+      </div>
+    </main>
+  </body>
+
+  <script>
+    lottie.loadAnimation({
+      container: document.getElementById('lottie-400'),
+      renderer: 'svg',
+      loop: false,
+      autoplay: true,
+      path: '/400-animation.json'
+    });
+  </script>
+
+</html>

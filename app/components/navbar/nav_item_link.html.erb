@@ -1,0 +1,70 @@
+<li class="list-none">
+  <% # Root item, no submenus %>
+  <% if @nav_item.children_count.zero? %>
+    <%= link_to @nav_item.t(:slug).present? ? @nav_item.t(:slug) : '#',
+                class: "flex items-center py-2 lg:py-0 #{link_class}",
+                target: @nav_item.target.presence || '_self' do %>
+        <span class="<%= link_class %> text-xl md:text-base">
+          <%= @nav_item.svg.html_safe if @nav_item.svg&.present? %>
+          <%= @nav_item.t(:title) %>
+        </span>
+    <% end %>
+
+  <% # Root item with submenus. We only support 1 level of submenus rendering %>
+  <% else %>
+    <%# Mobile Menu %>
+    <details class="lg:hidden">
+      <summary class="flex items-center cursor-pointer py-2 <%= link_class %>">
+        <span class="text-xl md:text-base">
+          <%= @nav_item.svg.html_safe if @nav_item.svg&.present? %>
+          <%= @nav_item.t(:title) %>
+        </span>
+      </summary>
+      <ul class="du-menu <%= backg_class%> px-0">
+        <% @nav_item.children.each do |child| %>
+          <li>
+            <%= link_to child.t(:slug).present? ? child.t(:slug) : '#',
+                      class: link_class,
+                      target: child.target.present? ? child.target : '_self' do %>
+              <span class="text-xl md:text-base">
+                <%= child.svg.html_safe if child.svg&.present?%>
+                <%= child.t(:title) %>
+              </span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </details>
+    <%# Desktop Dropdown %>
+    <div class="du-dropdown du-dropdown-hover hidden lg:block">
+      <div class="flex items-center gap-2">
+        <div class="flex-1">
+          <%= link_to @nav_item.t(:slug).present? ? @nav_item.t(:slug) : '#',
+                      class: link_class,
+                      target: @nav_item.target.present? ? @nav_item.target : '_self' do %>
+              <span class="text-xl md:text-base">
+                <%= @nav_item.svg.html_safe if @nav_item.svg&.present?%>
+                <%= @nav_item.t(:title) %>
+              </span>
+          <% end %>
+        </div>
+        <div class="icon-chevron-down <%= link_class %>"></div>
+      </div>
+
+      <ul tabindex="0" class="du-menu du-dropdown-content du-rounded-box w-80 <%= backg_class%> shadow gap-2 lg:p-6 z-[1]">
+        <% @nav_item.children.each do |child| %>
+          <li>
+            <%= link_to child.t(:slug).present? ? child.t(:slug) : '#',
+                      class: link_class,
+                      target: child.target.present? ? child.target : '_self' do %>
+              <span class="text-xl md:text-base">
+                <%= child.svg.html_safe if child.svg&.present?%>
+                <%= child.t(:title) %>
+              </span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+</li>

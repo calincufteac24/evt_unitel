@@ -1,0 +1,101 @@
+<div class="flex items-center">
+
+  <div class="hidden lg:flex">
+
+
+      <% if helpers.authenticated? %>
+        <div class="du-dropdown du-dropdown-end du-dropdown-hover">
+          <div tabindex="0" role="button" class="rounded-full">
+            <%= render Stejar::Utilities::UserAvatar.new(user: helpers.current_user, size: 8) %>
+          </div>
+          <ul tabindex="0" class="du-menu du-dropdown-content rounded-box z-1 w-52 p-2 shadow <%= backg_class %>">
+            <li>
+              <%= link_to helpers.main_app.account_user_profile_path(context: 'stejar'), class: "text-xl md:text-base #{link_class}" do %>
+                <i class="icon-user"></i>
+                <%= t('account.user_profile.title') %>
+              <% end %>
+            </li>
+
+            <% if helpers.current_user.stejar_access? %>
+              <li>
+                <%= link_to helpers.stejar.root_path, class: "text-xl md:text-base #{link_class}", target: '_blank' do %>
+                  <i class="icon-settings"></i> Backoffice
+                <% end %>
+              </li>
+            <% end %>
+
+            <li>
+              <%= button_to helpers.stejar.auth_session_path,
+                            method: :delete,
+                            data: { turbo: false },
+                            class: "text-xl md:text-base #{link_class}" do %>
+                <i class="icon-power"></i>
+                <%= t('auth.log_out.title') %>
+              <% end %>
+            </li>
+          </ul>
+        </div>
+      <% else %>
+
+        <%= link_to helpers.stejar.new_auth_registration_path,
+                    class: "#{link_class} border border-white rounded-lg px-4 py-2 transition duration-300" do %>
+          <%= t('auth.sign_up.title') %>
+        <% end %>
+
+        <%= link_to helpers.stejar.new_auth_session_path, class: "#{link_class} w-3 rounded-lg px-4 py-2 transition duration-300 ms-4" do %>
+          <i class="icon-user text-xl md:text-base"></i>
+        <% end %>
+
+      <% end %>
+
+  </div>
+
+  <div class="du-dropdown du-dropdown-end du-dropdown-hover lg:hidden mr-3 p-0 text-2xl <%= link_class %>">
+    <div tabindex="0" role="button" class="rounded-full">
+      <div class="flex items-center h-full">
+        <% if helpers.authenticated? %>
+          <%= render Stejar::Utilities::UserAvatar.new(user: helpers.current_user, size: 8) %>
+        <% else %>
+          <i class="icon-user text-xl md:text-base"></i>
+        <% end %>
+      </div>
+    </div>
+    <ul tabindex="0" class="du-menu du-dropdown-content rounded-box z-1 w-52 p-2 shadow <%= backg_class %>">
+      <div class="p-4">
+        <% if helpers.authenticated? %>
+          <%= link_to account_user_profile_path, class: "block w-full text-left px-4 py-2 rounded-sm #{ link_class }" do %>
+            <div class="flex align-center gap-4  text-xl md:text-base">
+              <i class="icon-user"></i>Contul meu
+            </div>
+          <% end %>
+
+          <% if helpers.current_user.stejar_access? %>
+            <%= link_to helpers.stejar.root_path, target: '_blank', class: "block w-full text-left px-4 py-2 rounded-sm #{ link_class }" do %>
+              <div class="flex align-center gap-4 text-xl md:text-base">
+                <i class="icon-settings"></i>
+                Backoffice
+              </div>
+            <% end %>
+          <% end %>
+
+          <%= button_to helpers.stejar.auth_session_path,
+                        method: :delete,
+                        data: { turbo: false },
+                        class: "block w-full text-left px-4 py-2 rounded-sm #{ link_class }" do %>
+            <div class="flex align-center gap-4  text-xl md:text-base">
+              <i class="icon-power"></i>
+              <%= t('auth.log_out.title') %>
+            </div>
+          <% end %>
+        <% else %>
+          <%= link_to helpers.stejar.new_auth_registration_path, class: "block w-full text-left px-4 py-2 rounded-sm #{ link_class }" do %>
+            <%= t('auth.sign_up.title') %>
+          <% end %>
+          <%= link_to helpers.stejar.new_auth_session_path, class: "block w-full text-left px-4 py-2 rounded-sm #{ link_class }" do %>
+            <%= t('auth.sign_in.title') %>
+          <% end %>
+        <% end %>
+      </div>
+    </ul>
+  </div>
+</div>

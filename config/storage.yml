@@ -1,0 +1,23 @@
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
+
+local:
+  service: Disk
+  root: <%= Rails.root.join("storage") %>
+
+google:
+  service: GCS
+  project: 'urbyapp-com'
+  credentials:
+    type: "service_account"
+    project_id: "urbyapp-com"
+    private_key_id: <%= Rails.application.credentials.dig(:google_cloud, :private_key_id) %>
+    private_key: <%= Rails.application.credentials.dig(:google_cloud, :private_key).dump %>
+    client_email: "cloudvision-api@urbyapp-com.iam.gserviceaccount.com"
+    client_id: "113176807736556478961"
+    auth_uri: "https://accounts.google.com/o/oauth2/auth"
+    token_uri: "https://oauth2.googleapis.com/token"
+    auth_provider_x509_cert_url: "https://www.googleapis.com/oauth2/v1/certs"
+    client_x509_cert_url: "https://www.googleapis.com/robot/v1/metadata/x509/cloudvision-api%40urbyapp-com.iam.gserviceaccount.com"
+  bucket: 'evt_shared'

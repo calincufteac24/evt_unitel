@@ -1,0 +1,10 @@
+<% if helpers.authenticated? && helpers.current_user.stejar_access? && @page.present? %>
+  <div class="w-full text-center fixed bottom-0 z-40">
+    <%= link_to helpers.stejar.page_path(@page),
+                class: 'du-btn du-btn-primary hover:bg-black/85 m-4 bg-black text-white' do %>
+
+      <%= image_tag 'stejar/stejar.png', alt: 'Edit this page', class: 'w-5 h-5 mr-2' %>
+      <span class="text-sm font-bold">Edit this page</span>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,25 @@
+---
+- title: Home
+  layout: application
+  homepage: true
+  blocks_count: 3
+  children_count: 22
+  pkey: home
+  collection_title:
+  parent_title:
+  translations:
+  - locale: ro
+    title: Acasă
+    slug: "/"
+    description:
+  status:
+    status: published
+    published_at: !ruby/object:ActiveSupport::TimeWithZone
+      utc: 2025-10-06 12:25:52.250940000 Z
+      zone: &1 !ruby/object:ActiveSupport::TimeZone
+        name: Etc/UTC
+      time: 2025-10-06 12:25:52.250940000 Z
+    status_scheduled:
+    status_scheduled_at:
+    published_at_date_visible: true
+    published_at_time_visible: true

@@ -1,0 +1,13 @@
+<%= link_to helpers.main_app.search_path,
+            class: "rounded-full text-xl",
+            tabindex: "0",
+            title: "Search",
+            data: {
+              controller: 'turbo-dialog',
+              turbo_dialog_frame_id_value: :search_modal,
+              turbo_dialog_modal_box_classes_value: "min-h-[50vh]",
+              turbo_prefetch: "false",
+              action: "turbo-dialog#open keydown.ctrl+k@document->turbo-dialog#open keydown.meta+k@document->turbo-dialog#open"
+            } do %>
+    <i class="icon-search font-bold <%= link_class %>"></i>
+  <% end %>

@@ -1,0 +1,27 @@
+---
+- title: Main Menu
+  dev_key: main_menu
+  nav_items_count: 3
+  parent_id:
+  nav_items:
+  - title: Video
+    dev_key:
+    position: 1
+    svg:
+    target:
+    translations:
+    - locale: ro
+      title: Video
+      slug: "/"
+      description: ''
+  - title: Foto
+    dev_key:
+    position: 2
+    svg:
+    target:
+    translations:
+    - locale: ro
+      title: Foto
+      slug: https://foto.agerpres.ro/
+      description: ''
+  

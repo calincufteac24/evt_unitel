@@ -1,0 +1,36 @@
+<div class="relative inline-block text-left" data-controller="dropdown">
+
+  <div id="google_translate_element" class="hidden"></div>
+
+  <button type="button"
+          data-action="dropdown#toggle click@window->dropdown#hide"
+          class="flex items-center space-x-2 text-white px-3 py-2 transition duration-300 ease-in-out transform hover:scale-110">
+    <img id="current-flag" src="https://flagcdn.com/ro.svg" alt="Language Selector" class="w-5 h-5">
+    <i class="icon-chevron-down fa-xs"></i>
+  </button>
+
+  <div data-dropdown-target="menu"
+       class="dropdown-menu hidden absolute right-0 w-40 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+    <div class="py-2">
+      <% [
+        { code: 'ro', flag: 'ro', name: 'Română' },
+        { code: 'en', flag: 'us', name: 'English' },
+        { code: 'fr', flag: 'fr', name: 'Français' },
+        { code: 'de', flag: 'de', name: 'Deutsch' },
+        { code: 'es', flag: 'es', name: 'Español' },
+        { code: 'it', flag: 'it', name: 'Italiano' },
+        { code: 'hu', flag: 'hu', name: 'Magyar' }
+      ].each do |lang| %>
+        <button class="flex items-center space-x-2 px-4 py-2 w-full text-sm text-gray-700 hover:bg-gray-200 transition-all"
+          onclick="window.googleTranslate.changeLanguage('<%= lang[:code] %>', '<%= lang[:flag] %>')">
+          <img src="https://flagcdn.com/<%= lang[:flag] %>.svg" alt="<%= lang[:name] %>" class="w-5 h-5 inline mr-2">
+          <% if lang[:code] == 'ro' %>
+            <span class="notranslate"><%= lang[:name] %></span>
+          <% else %>
+            <span><%= lang[:name] %></span>
+          <% end %>
+        </button>
+      <% end %>
+    </div>
+  </div>
+</div>

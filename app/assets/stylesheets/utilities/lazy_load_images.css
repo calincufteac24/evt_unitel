@@ -1,0 +1,36 @@
+@utility lazy-image {
+  @apply bg-no-repeat bg-cover relative;
+
+  & img {
+    @apply opacity-0 transition-opacity duration-300 ease-in-out;
+  }
+
+  &::before {
+    @apply absolute inset-0 opacity-0 bg-white;
+    content: '';
+    animation: pulse 2.5s infinite;
+  }
+
+  &.loaded {
+    & img {
+      @apply opacity-100;
+    }
+
+    &::before {
+      @apply animate-none;
+      content: none;
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

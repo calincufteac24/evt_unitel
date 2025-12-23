@@ -1,0 +1,13 @@
+<div class="du-breadcrumbs overflow-x-auto whitespace-nowrap overflow-y-hidden">
+  <ul>
+    <% breadcrumb_trail.slice(0, breadcrumb_trail.length).each do |page| %>
+      <li>
+        <% if page == breadcrumb_trail.last %>
+          <span class="last-breadcrumb-item"><%= page.t(:title) %></span>
+        <% else %>
+          <%= link_to page_path(page.t(:slug)), title: page.t(:title) do %><%= page.t(:title) %><% end %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</div>

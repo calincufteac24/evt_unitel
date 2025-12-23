@@ -1,0 +1,12 @@
+web: env RUBY_DEBUG_OPEN=true bin/rails server -b 0.0.0.0 -p 3000
+js: yarn build --watch
+css: yarn build:css --watch
+
+stejar_js: cd ../stejar && yarn build --watch
+brad_js: cd ../brad && yarn build --watch
+
+stejar_css: cd ../stejar && yarn build:css --watch
+brad_css: cd ../brad && yarn build:css --watch
+
+jobs: bin/jobs
+meilisearch: ../meilisearch_v1.11.0 --master-key=d74242d802838d29c169dd6931107ecb --no-analytics

@@ -1,0 +1,5 @@
+production:
+  sitemap_generator:
+    class: Stejar::SitemapJob
+    priority: 2
+    schedule: at 3am every day

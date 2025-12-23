@@ -1,0 +1,27 @@
+<nav class="du-navbar sticky top-0 z-50 shadow-sm px-0 <%= backg_class %>">
+  <div class="container m-0 px-0 md:px-2 flex">
+    <%= render_mobile_navigation %>
+
+    <%= render_desktop_navigation %>
+
+    <div class="du-navbar-end items-center">
+      <div class="mx-3">
+        <%= render Navbar::SearchButtonComponent.new(css: {link_class: link_class}) %>
+      </div>
+
+      <div class="mx-3">
+        <%= render Navbar::AccountComponent.new(css: {link_class: link_class, backg_class: backg_class}) %>
+      </div>
+
+      <div class="h-5 w-px bg-base-100/50"></div>
+
+      <div class="mx-3 hidden md:flex">
+        <%= render Navbar::SocialMediaButtonsGroupComponent.new(@render_social_media_buttons_group) unless @render_social_media_buttons_group.blank? %>
+      </div>
+
+      <div class="mx-3">
+        <%= render Navbar::LanguageSelectorComponent.new if @lang_selector == true %>
+      </div>
+    </div>
+  </div>
+</nav>

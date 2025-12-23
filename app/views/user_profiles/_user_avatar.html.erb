@@ -1,0 +1,7 @@
+<% if current_user.avatar.attached? && current_user.avatar.content_type.start_with?("image/") %>
+  <%= image_tag current_user.avatar, variant: :list, class: "rounded-full w-24 h-24 border-2 border-white shadow-lg" %>
+<% else %>
+  <div class="w-24 h-24 flex items-center justify-center bg-gray-300 text-white text-4xl font-medium rounded-full">
+    <%= current_user.name&.initials %>
+  </div>
+<% end %>

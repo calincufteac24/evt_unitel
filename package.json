@@ -1,0 +1,28 @@
+{
+  "name": "app",
+  "private": true,
+  "devDependencies": {
+    "daisyui": "^5.0.0",
+    "esbuild": "^0.25.0",
+    "npm-run-all": "^4.1.5"
+  },
+  "scripts": {
+    "build": "npm-run-all --parallel \"build:js:* {@}\" --",
+    "build:js:website": "esbuild ./app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds/ --public-path=/assets",
+    "build:css": "npm-run-all --parallel \"build:css:* {@}\" --",
+    "build:css:website": "npx @tailwindcss/cli -i ./app/assets/stylesheets/website.tailwind.css -o ./app/assets/builds/website.css"
+  },
+  "dependencies": {
+    "@rails/actiontext": "^8.0.1",
+    "@hotwired/stimulus": "^3.2.2",
+    "@hotwired/turbo-rails": "^8.0.13",
+    "@tailwindcss/cli": "^4.0.12",
+    "@tailwindcss/typography": "^0.5.16",
+    "@stimulus-components/notification": "^3.0.0",
+    "autoprefixer": "^10.4.20",
+    "pdfobject": "^2.3.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^4.0.12",
+    "trix": "^2.1.10"
+  }
+}

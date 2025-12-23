@@ -1,0 +1,85 @@
+<div class="max-w-md mx-auto shadow-md rounded-lg p-8 border my-24 bg-white relative" data-controller="image-upload">
+  <div class="flex items-center text-lg hover:scale-110 transition-all whitespace-nowrap mb-4 md:mb-0 md:absolute">
+    <%= link_to account_user_profile_path, class: 'flex items-center' do %>
+      <i class="icon-arrow-left mr-3"></i>
+      <span class="text-lg font-semibold text-gray-800"><%= t('commons.back') %></span>
+    <% end %>
+  </div>
+
+  <div class="absolute -top-[3rem] left-1/2 transform -translate-x-1/2 hover:scale-125 transition-all duration-300">
+    <div class="relative cursor-pointer" data-action="click->image-upload#triggerFileInputClick">
+      <% if current_user.avatar.attached? && current_user.avatar.content_type.start_with?("image/") %>
+        <%= image_tag current_user.avatar, variant: :list, class: "rounded-full w-24 h-24 border-2 border-white shadow-lg" %>
+      <% else %>
+        <div class="w-24 h-24 flex items-center justify-center bg-gray-300 text-white text-4xl font-medium rounded-full border-2 border-white shadow-lg">
+          <%= current_user.name&.initials %>
+        </div>
+      <% end %>
+
+      <!-- Animated Edit Icon -->
+      <div class="absolute top-0 right-0 bg-white rounded-full flex items-center justify-center w-8 h-8 shadow-md animate-bounce transition-all duration-300">
+        <i class="icon-pencil text-gray-600"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-center mt-10">
+    <div class="w-full max-w-md">
+      <%= form_for current_user, url: account_user_profile_path(context: params[:context]), method: :patch, html: { multipart: true } do |f| %>
+      <h5 class="text-xl font-semibold my-6 text-center"><%= t('account.user_profile.show.modify_personal_data') %></h5>
+
+        <!-- Avatar Field -->
+        <div>
+          <div class="text-center">
+            <div id="avatar_preview"
+                class="flex justify-center -top-[3rem] items-center absolute left-1/2 transform -translate-x-1/2 hover:scale-125 transition-all"
+                data-image-upload-target="preview">
+            </div>
+
+            <span class="loading loading-spinner loading-lg absolute text-primary -top-[1rem] left-1/2 transform -translate-x-1/2 z-10 hidden" data-image-upload-target="spinner"></span>
+
+            <!-- Hidden File Input -->
+            <%= f.file_field :avatar,
+                             class: "hidden",
+                             accept: "image/png, image/jpeg, image/gif",
+                             data: { image_upload_target: "input", action: "change->image-upload#previewImage" },
+                             id: "avatar_input" %>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label><%= f.label :name, t('account.user_profile.edit.name') %></label>
+            <%= f.text_field :name, class: 'du-input w-full' %>
+          </div>
+
+          <div>
+            <label><%= f.label :email, t('account.user_profile.edit.email') %></label>
+            <%= f.email_field :email, readonly: true, disabled: true, class: 'du-input w-full bg-gray-300' %>
+          </div>
+
+          <div>
+            <label><%= f.label :job_title, t('account.user_profile.edit.job_title') %></label>
+            <%= f.text_field :job_title, class: 'du-input w-full' %>
+          </div>
+
+          <div class="flex items-center space-x-3 mt-6">
+            <%= f.submit t('account.user_profile.edit.save'), class: 'du-btn du-btn-primary', data: { image_upload_target: "submit" } %>
+            <%= link_to t('account.user_profile.edit.cancel'), account_user_profile_path(context: params[:context]), class: 'du-btn du-btn-link' %>
+          </div>
+        </div>
+
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Template for avatar preview -->
+  <template data-image-upload-target="template">
+    <div class="relative cursor-pointer" data-action="click->image-upload#triggerFileInputClick">
+      <img src="" class="rounded-full w-24 h-24 border-2 border-white shadow-lg object-cover">
+      <div class="absolute top-0 right-0 bg-white rounded-full flex items-center justify-center w-8 h-8 shadow-md animate-bounce transition-all duration-300">
+        <i class="icon-pencil text-gray-600"></i>
+      </div>
+    </div>
+  </template>
+</div>

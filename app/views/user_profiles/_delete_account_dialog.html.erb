@@ -1,0 +1,49 @@
+<div class="mb-8">
+  <button class="w-full flex justify-between items-center p-4 hover:bg-gray-100 transition border-b" onclick="delete_account_modal.showModal()">
+    <%= t('account.user_profile.delete_account_dialog.delete') %>
+    <i class="icon-chevron-right text-gray-600"></i>
+  </button>
+  <dialog id="delete_account_modal" class="du-modal">
+    <div class="du-modal-box">
+      <h3 class="text-center text-2xl font-semibold mt-4 pb-2 text-gray-800">
+        <%= t('account.user_profile.delete_account_dialog.title') %>
+      </h3>
+      <div class="px-5 pb-3">
+        <p class="text-center my-4 pb-2 text-gray-600">
+          <%= t('account.user_profile.delete_account_dialog.delete_confirmation') %>
+        </p>
+        <p class="text-center my-4 pb-2 text-gray-600">
+          <%= t('account.user_profile.delete_account_dialog.after_deletion') %>
+        </p>
+
+        <div>
+          <div class="flex justify-center mb-4">
+            <%= render partial: 'user_avatar' %>
+          </div>
+          <div class="flex justify-center">
+            <p class="pb-2 text-gray-600 font-semibold"><%= current_user.email %></p>
+          </div>
+        </div>
+
+        <p class="text-center my-4 pb-2 text-gray-600">
+          <%= t('account.user_profile.delete_account_dialog.ready_to_delete') %>
+        </p>
+        <p class="text-center mb-4 pb-2 text-gray-600">
+          <%= t('account.user_profile.delete_account_dialog.not_sure') %>
+        </p>
+      </div>
+      <div class="flex items-center justify-center gap-6">
+        <%= button_to t('account.user_profile.delete_account_dialog.delete_account_button'),
+            account_user_profile_path(context: params[:context]),
+            method: :delete,
+            data: { turbo: false },
+            class: 'du-btn du-btn-error mr-3' %>
+        <div class="du-modal-action mt-0">
+          <form method="dialog">
+            <button class="du-btn"><%= t('account.user_profile.delete_account_dialog.cancel_button') %></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
